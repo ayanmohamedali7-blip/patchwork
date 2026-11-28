@@ -163,3 +163,23 @@ server.listen(PORT, "0.0.0.0", () => {
   console.log(`PUBLIC=${PUBLIC}`);
   console.log(`index.html exists=${existsSync(join(PUBLIC, "index.html"))}\n`);
 });
+
+// --- Keep the free instance warm (self-ping) ---
+// Render's free tier sleeps after ~15 min without inbound traffic, and a cold
+// start costs a visiting judge ~30-50s of a blank page. GitHub's scheduled
+// pings are throttled to a few runs a day (unreliable for this), so the running
+// instance instead pings its OWN public URL every 10 minutes: that request
+// arrives as inbound traffic, resets the host's idle timer, and keeps the page
+// instant. Active only when a public URL is known — i.e. in production, never
+// in local dev. Render provides RENDER_EXTERNAL_URL automatically.
+const SELF_URL = (process.env.RENDER_EXTERNAL_URL || process.env.SELF_PING_URL || "").trim();
+if (SELF_URL) {
+  const pingUrl = SELF_URL.replace(/\/+$/, "") + "/badge.svg"; // cheapest endpoint
+  const KEEP_WARM_MS = 10 * 60 * 1000;
+  const ping = () =>
+    fetch(pingUrl, { headers: { "user-agent": "patchwork-keepwarm" } })
+      .then((r) => console.log(`keep-warm ping -> ${r.status}`))
+      .catch((e) => console.log("keep-warm ping failed:", e.message));
+  setInterval(ping, KEEP_WARM_MS).unref(); // don't hold the process open on its own
+  console.log(`keep-warm: self-ping ${pingUrl} every ${KEEP_WARM_MS / 60000}m`);
+}

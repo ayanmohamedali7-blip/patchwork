@@ -187,6 +187,52 @@
     *, ::after { animation: none !important; }
     .thread, .knot { opacity: .45 !important; }
   }
+
+  /* ---- "beyond the hackathon" sections: pricing + embeddable badge ---- */
+  .section { margin-top: 48px; }
+  .section-head { text-align: center; margin-bottom: 22px; }
+  .section-head .eyebrow {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-2); font-weight: 700;
+  }
+  .section-head h2 {
+    margin: 10px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.5px; text-wrap: balance;
+  }
+  .section-head p { color: var(--muted); max-width: 580px; margin: 12px auto 0; line-height: 1.55; font-size: 15px; }
+  .section-head p b { color: #e9eef6; font-weight: 600; }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
+  .plan { display: flex; flex-direction: column; gap: 10px; }
+  .plan.featured { border-color: var(--accent-2); box-shadow: 0 24px 60px rgba(0,0,0,0.42), 0 0 0 1px var(--accent-2), 0 0 40px rgba(55,211,195,0.12); }
+  .plan .pname { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .plan.featured .pname { color: var(--accent-2); }
+  .plan .price { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+  .plan .price small { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .plan ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .plan li { font-size: 14px; color: #c7d0dd; line-height: 1.5; padding-left: 22px; position: relative; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-2); font-weight: 800; }
+  .plan .tag { align-self: flex-start; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 800;
+    color: #0b0e14; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; padding: 4px 11px; }
+  .impact { margin-top: 18px; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+  .impact b { color: #e9eef6; font-weight: 600; }
+
+  .badge-embed { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .badge-embed .preview { flex: 0 0 auto; }
+  .badge-embed .snippet { flex: 1 1 320px; min-width: 0; }
+  .snippet-row { display: flex; gap: 10px; align-items: stretch; }
+  .snippet code {
+    flex: 1 1 auto; min-width: 0; font-family: var(--mono); font-size: 12.5px; color: #c7d0dd;
+    background: #0b0f17; border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 14px;
+    overflow-x: auto; white-space: nowrap; display: block;
+  }
+  .copybtn {
+    flex: 0 0 auto; background: rgba(55,211,195,0.1); color: var(--accent-2); border: 1px solid var(--accent-2);
+    border-radius: 10px; padding: 0 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    box-shadow: none; letter-spacing: .3px; transition: background .15s, transform .1s;
+  }
+  .copybtn:hover { background: rgba(55,211,195,0.2); transform: none; filter: none; box-shadow: 0 0 0 3px rgba(55,211,195,0.12); }
+  .copybtn.copied { background: var(--accent-2); color: #0b0e14; }
+  .badge-embed .hint { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -236,6 +282,70 @@
       <h2 id="prtitle"></h2>
     </div>
     <div id="results"></div>
+
+    <!-- ===== Built to live beyond the hackathon: business model ===== -->
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <span class="eyebrow">Built to last</span>
+        <h2>Ready to live beyond the hackathon</h2>
+        <p>A fix quietly reverted by the next engineer can cost a team <b>days of debugging</b> — or a
+          production incident and a reopened CVE. Patchwork stops it at the moment it matters: the merge.</p>
+      </div>
+      <div class="plans">
+        <div class="card plan">
+          <span class="pname">Open source</span>
+          <div class="price">Free <small>forever</small></div>
+          <ul>
+            <li>The live web reviewer</li>
+            <li>The GitHub Action on public repos</li>
+            <li>The “Guarded by Patchwork” badge</li>
+          </ul>
+        </div>
+        <div class="card plan featured">
+          <span class="tag">For teams</span>
+          <span class="pname">Team</span>
+          <div class="price">$29 <small>/ month</small></div>
+          <ul>
+            <li>Private repositories</li>
+            <li>Unlimited pull-request reviews</li>
+            <li>Inline, cited “ask who” guard on every PR</li>
+            <li>Priority review model</li>
+          </ul>
+        </div>
+        <div class="card plan">
+          <span class="pname">Enterprise</span>
+          <div class="price">Let’s talk</div>
+          <ul>
+            <li>Self-hosted / your own cloud</li>
+            <li>SSO &amp; audit trail</li>
+            <li>Knowledge graphs across a whole change</li>
+          </ul>
+        </div>
+      </div>
+      <p class="impact">Every engineering team ships pull requests daily. Preventing a single reverted
+        money-safety or security fix <b>pays for a year of Patchwork</b> — that is the market it guards.</p>
+    </section>
+
+    <!-- ===== Embeddable "Guarded by Patchwork" badge ===== -->
+    <section class="section" id="badge-section">
+      <div class="section-head">
+        <span class="eyebrow">Spread it</span>
+        <h2>Guard your own repo</h2>
+        <p>Drop this badge in any project’s <b>README</b> — one line, and your repo shows it’s protected by Patchwork.</p>
+      </div>
+      <div class="card">
+        <div class="badge-embed">
+          <div class="preview"><img src="/badge.svg" alt="Guarded by Patchwork" width="196" height="28" /></div>
+          <div class="snippet">
+            <div class="snippet-row">
+              <code id="badge-md">[![Guarded by Patchwork](…/badge.svg)](…)</code>
+              <button class="copybtn" id="copy-badge" type="button">Copy</button>
+            </div>
+            <div class="hint">Markdown — paste it at the top of your README.</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <footer>Patchwork · built with <b>Kiro</b> for Kiroween 2026</footer>
   </div>
@@ -471,6 +581,30 @@ function scheduleStitch(){
   stitchRAF = requestAnimationFrame(() => requestAnimationFrame(stitch));
 }
 addEventListener("resize", () => { if (document.querySelector(".card.file .warn")) scheduleStitch(); });
+
+/* ---- embeddable badge: build the snippet from this site's real URL + copy ---- */
+(function () {
+  const codeEl = document.getElementById("badge-md");
+  const btn = document.getElementById("copy-badge");
+  if (!codeEl || !btn) return;
+  const base = location.origin.replace(/\/$/, "");
+  const markdown = `[![Guarded by Patchwork](${base}/badge.svg)](${base})`;
+  codeEl.textContent = markdown;
+  btn.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(markdown); ok = true; }
+    catch {
+      // Fallback: select the code so the visitor can copy manually.
+      try {
+        const r = document.createRange(); r.selectNodeContents(codeEl);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      } catch {}
+    }
+    btn.textContent = ok ? "Copied ✓" : "Select & copy";
+    btn.classList.toggle("copied", ok);
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2200);
+  });
+})();
 </script>
 </body>
 </html>
